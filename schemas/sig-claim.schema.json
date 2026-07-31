@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vendor-verifier/schemas/sig-claim.schema.json",
+  "title": "SIGClaim",
+  "type": "object",
+  "required": ["claim_id", "control", "operator", "value", "evidence_supplied"],
+  "properties": {
+    "claim_id": { "type": "string", "minLength": 1 },
+    "control": { "type": "string", "minLength": 1 },
+    "operator": { "type": "string", "minLength": 1 },
+    "value": {},
+    "evidence_supplied": { "type": "boolean" }
+  },
+  "additionalProperties": true,
+  "description": "A claim with evidence_supplied=false is not thereby false -- it is unsupported and must be tested against any independent evidence (telemetry, audit exceptions, contract text) before disposition."
+}

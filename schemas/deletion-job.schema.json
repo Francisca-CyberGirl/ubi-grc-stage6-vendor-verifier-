@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vendor-verifier/schemas/deletion-job.schema.json",
+  "title": "DeletionJob",
+  "type": "object",
+  "required": ["job_id", "subject_id", "status", "reported_at", "completed_at"],
+  "properties": {
+    "job_id": { "type": "string", "minLength": 1 },
+    "subject_id": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["success", "failed", "pending"] },
+    "reported_at": { "type": "string", "format": "date-time" },
+    "completed_at": { "type": ["string", "null"], "format": "date-time" },
+    "backup_purge_at": { "type": ["string", "null"], "format": "date-time" }
+  },
+  "additionalProperties": true,
+  "description": "reported_at (when the vendor reported the job outcome) must not precede completed_at (when the underlying deletion event actually completed). backup_purge_at proves scheduled/completed backup-copy deletion."
+}

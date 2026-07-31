@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vendor-verifier/schemas/contract.schema.json",
+  "title": "Contract",
+  "type": "object",
+  "required": ["hosting_country", "subprocessor_change_notice_days", "termination_deletion_days", "incident_notice"],
+  "properties": {
+    "hosting_country": { "type": "string" },
+    "subprocessor_change_notice_days": { "type": "integer" },
+    "termination_deletion_days": { "type": "integer" },
+    "backup_additional_deletion_days": { "type": "integer" },
+    "incident_notice": {
+      "type": "object",
+      "required": ["basis", "maximum_hours"],
+      "properties": {
+        "basis": { "type": "string", "enum": ["vendor_confirmation", "incident_occurrence", "customer_awareness"] },
+        "maximum_hours": { "type": "integer" }
+      }
+    },
+    "audit_assistance": { "type": "object" }
+  },
+  "additionalProperties": true,
+  "description": "incident_notice.basis=vendor_confirmation means the notification clock starts when the vendor internally confirms an incident, not when it occurs or when the customer becomes aware -- a control gap independent of whether the vendor meets its own stated hour limit."
+}

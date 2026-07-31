@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vendor-verifier/schemas/soc2-exception.schema.json",
+  "title": "SOC2AssuranceReport",
+  "type": "object",
+  "required": ["type", "period_start", "period_end", "issued_at", "scope_regions", "subservice_method", "exceptions"],
+  "properties": {
+    "type": { "type": "string" },
+    "period_start": { "type": "string", "format": "date" },
+    "period_end": { "type": "string", "format": "date" },
+    "issued_at": { "type": "string", "format": "date" },
+    "scope_regions": { "type": "array", "items": { "type": "string" } },
+    "subservice_method": { "type": "string", "enum": ["carve-out", "inclusive"] },
+    "exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "population", "failures", "condition"],
+        "properties": {
+          "id": { "type": "string" },
+          "population": { "type": "integer", "minimum": 1 },
+          "failures": { "type": "integer", "minimum": 0 },
+          "condition": { "type": "string" },
+          "range_days": { "type": "array", "items": { "type": "integer" } },
+          "required_business_days": { "type": "integer" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true,
+  "description": "period_end vs. today's date determines report staleness. carve-out subservice_method means listed subprocessors are NOT covered by this report's own testing."
+}

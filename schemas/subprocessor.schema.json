@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vendor-verifier/schemas/subprocessor.schema.json",
+  "title": "Subprocessor",
+  "type": "object",
+  "required": ["id", "name", "region", "data_classes", "parent"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "region": { "type": "string", "minLength": 1 },
+    "data_classes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "parent": { "type": "string", "minLength": 1 },
+    "assurance": { "type": ["string", "null"] },
+    "owner": { "type": ["string", "null"] }
+  },
+  "additionalProperties": true,
+  "description": "parent must resolve to another known node id/name in the graph (root vendor node or another subprocessor) or the node is an orphan. owner is the internal business/control owner accountable for this subprocessor relationship; absence is a governance gap, not silently passing."
+}

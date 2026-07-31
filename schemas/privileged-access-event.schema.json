@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vendor-verifier/schemas/privileged-access-event.schema.json",
+  "title": "PrivilegedAccessEvent",
+  "type": "object",
+  "required": ["event_id", "actor", "region", "mfa", "time", "previous_hash", "hash"],
+  "properties": {
+    "event_id": { "type": "string", "minLength": 1 },
+    "actor": { "type": "string", "minLength": 1 },
+    "region": { "type": "string", "minLength": 1 },
+    "mfa": { "type": "boolean" },
+    "approved_ticket": { "type": ["string", "null"] },
+    "time": { "type": "string", "format": "date-time" },
+    "previous_hash": { "type": "string", "minLength": 1 },
+    "hash": { "type": "string", "minLength": 1 }
+  },
+  "additionalProperties": true,
+  "description": "previous_hash must equal the hash of the prior event in chronological chain order (or the sentinel ROOT for the first event). Owner: access-control review; retention: audit log retention policy."
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vendor-verifier/schemas/tls-observation.schema.json",
+  "title": "TLSObservation",
+  "type": "object",
+  "required": ["endpoint", "port", "protocol", "observed_at"],
+  "properties": {
+    "endpoint": { "type": "string", "minLength": 1 },
+    "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+    "protocol": { "type": "string", "enum": ["TLSv1.0", "TLSv1.1", "TLSv1.2", "TLSv1.3"] },
+    "observed_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": true
+}
